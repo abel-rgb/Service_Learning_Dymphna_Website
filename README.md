@@ -46,7 +46,7 @@ CMHM India’s profile describes its work with parishes and dioceses to build lo
 
 The enquiry form asks for a name, email address, phone number, programme and message. Its programme menu uses the same names as the academic and residential sections. Visitors can review a selection or change it before submitting. The message is a place for practical questions such as the language of instruction or the arrangements for a residential programme. A short note next to the form asks visitors to keep personal health information out of admissions correspondence.
 
-The form sends the enquiry through FormSubmit to the Institute’s admissions address. While the request is in progress, the page displays a sending message. If the service accepts the request, the page shows a confirmation. If the site cannot confirm submission, it keeps the entered details and offers an email link that carries the enquiry into a draft. Before launch, the mailbox owner should complete the activation and inbox delivery checks described in the setup instructions below.
+The form posts admissions enquiries directly to FormSubmit. The service displays its response and emails accepted enquiries to the activated admissions mailbox.
 
 An envelope icon opens an admissions email draft with the recipient and subject filled in. Two numbered phone icons let visitors choose either contact number through their device’s calling application. The footer also displays the email address and both numbers as text for people who prefer to copy or save them. A WhatsApp link provides another way to start a conversation. The address link opens a Google Maps search for Carmel Bhavan in Kodathi Village, Carmelaram Post, Bangalore.
 
@@ -77,10 +77,10 @@ Upload `index.html`, `style.css`, `site.js` and the entire `assets` directory to
 ## Activate admissions email before launch
 
 1. From the hosted page, send a clearly labelled test enquiry with a return address you control.
-2. Open the activation message at **dymphnati2026@gmail.com** and follow [FormSubmit’s confirmation steps](https://formsubmit.co/help). Check spam if necessary.
+2. Open the activation message at **tredainstitution@gmail.com** and follow [FormSubmit’s confirmation steps](https://formsubmit.co/help). Check spam if necessary.
 3. Submit a second test from the same site. Confirm that all five fields reach the inbox and that replies go to the sender.
 
-The page sends enquiries to [FormSubmit’s AJAX endpoint](https://formsubmit.co/ajax-documentation). Check the provider’s [data retention details](https://formsubmit.co/documentation) before launch. Avoid collecting clinical information. A success response indicates that FormSubmit accepted the submission. Actual inbox delivery requires the check above. If the service reports an error, indicates activation is pending or times out, the page keeps the entry and offers a prefilled email link.
+Check the provider’s [data retention details](https://formsubmit.co/documentation) before launch. Verify delivery in the recipient inbox after activation.
 
 ## Optional video
 

@@ -142,42 +142,26 @@ reduce.addEventListener('change', syncMotion)
 
 const statusBox = $('[role=status]')
 const submit = $('button[type=submit]',form)
-form.addEventListener('submit', async e => {
-  e.preventDefault()
-  if (submit.disabled) return
+form.addEventListener('submit', e => {
   const data = Object.fromEntries(new FormData(form))
-  if (data._honey) return
+  if (submit.disabled || data._honey) {
+    e.preventDefault()
+    return
+  }
   if (!data.name.trim() || !data.message.trim() || data.phone.replace(/\D/g,'').length < 7) {
+    e.preventDefault()
     statusBox.className = 'full error'
     statusBox.textContent = 'Please enter a name, a phone number with at least seven digits and a message.'
     return
   }
   submit.disabled = true
   statusBox.className = 'full'
-  statusBox.textContent = 'Sending your enquiry…'
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 18000)
-  try {
-    const response = await fetch(form.action.replace('.co/', '.co/ajax/'), {
-      method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify(data), signal:controller.signal
-    })
-    const result = await response.json()
-    if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) throw new Error()
-    statusBox.textContent = 'Thank you. Your enquiry has been submitted.'
-    form.reset()
-  } catch {
-    statusBox.className = 'full error'
-    statusBox.textContent = 'We couldn’t confirm submission. Please try again or '
-    const fallback = document.createElement('a')
-    fallback.textContent = 'send your enquiry by email'
-    fallback.href = $('.contact a[href^="mailto:"]').href + '&body=' +
-      encodeURIComponent([data.name, data.email, data.phone, data.programme, '', data.message].join('\n'))
-    statusBox.append(fallback, '.')
-  } finally {
-    clearTimeout(timeout)
-    submit.disabled = false
-  }
+  statusBox.textContent = 'Sending your enquiry to FormSubmit…'
+})
+
+window.addEventListener('pageshow', () => {
+  submit.disabled = false
+  statusBox.textContent = ''
 })
 
 
