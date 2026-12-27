@@ -462,3 +462,6 @@ footer .wrap{width:min(84%,1230px)}
  #team .foliage:after,#partners .foliage:after{right:-9%;top:4px}
 }
 
+
+#enquiry-received { display: none; }
+#enquiry-received:target { display: block; scroll-margin-top: 8rem; background: #eaf0ea; color: #1f3a70; padding: 1rem; border-radius: .75rem; }
