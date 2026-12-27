@@ -2,6 +2,7 @@
 const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
+const host = process.argv[2] || '127.0.0.1'
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4'}
 http.createServer((req,res) => {
   const url = req.url.split('?')[0]
@@ -13,8 +14,8 @@ http.createServer((req,res) => {
   const local = path.join(__dirname, file)
   fs.stat(local,(err, stat) => {
     if (err || !stat.isFile()) return res.writeHead(404).end()
-    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'text/plain','Content-Length':stat.size})
+    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'text/plain','Content-Length':stat.size,'Cache-Control':'no-store'})
     fs.createReadStream(local).pipe(res)
   })
-}).listen(4174,'127.0.0.1',()=>console.log('Preview at http://127.0.0.1:4174/'))
+}).listen(4174, host, () => console.log('Preview at http://' + host + ':4174/'))
 
